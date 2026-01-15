@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Level 2 - OTP{% endblock %}
+{% block content %}
+<div class="login-form">
+    <h1>Level 2/3 📱</h1>
+    <p style="opacity: 0.8; margin-bottom: 30px;">
+        TOTP Verification<br><small>Open Google Authenticator/Authy</small>
+    </p>
+    
+    <form method="POST">
+        <input type="text" name="otp" placeholder="Enter 6-digit OTP" maxlength="6" required pattern="\d{6}">
+        <button type="submit">→ Proceed to Level 3</button>
+    </form>
+</div>
+{% endblock %}

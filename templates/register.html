@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Register - Secure Setup{% endblock %}
+{% block content %}
+<div class="login-form">
+    <h1>🔐 Secure Registration</h1>
+    <p style="opacity: 0.8; margin-bottom: 30px;">Complete 3-Level Authentication Setup</p>
+    
+    <form method="POST">
+        <input type="email" name="email" placeholder="Email Address" required autocomplete="email">
+        <input type="password" name="password" placeholder="Master Password (8+ chars)" required minlength="8">
+        <input type="text" name="sec_question" placeholder="Security Question (e.g., First pet?)" required maxlength="200">
+        <input type="text" name="sec_answer" placeholder="Your Answer" required>
+        <button type="submit">Initialize Secure Account</button>
+    </form>
+    
+    <p style="margin-top: 25px; opacity: 0.7;">
+        Already registered? <a href="{{ url_for('login1') }}">Login Here</a>
+    </p>
+</div>
+{% endblock %}

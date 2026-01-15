@@ -1,0 +1,146 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Courier New', monospace;
+    background: radial-gradient(circle at center, #0a0a0a 0%, #000 100%);
+    color: #00ff41;
+    overflow: hidden;
+    position: relative;
+}
+
+#matrix {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.login-form {
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(15px);
+    border: 1px solid #00ff41;
+    border-radius: 20px;
+    padding: 50px;
+    box-shadow: 0 0 40px rgba(0, 255, 65, 0.4);
+    animation: glow 2s ease-in-out infinite alternate;
+    max-width: 450px;
+    width: 100%;
+    text-align: center;
+}
+
+@keyframes glow {
+    from {
+        box-shadow: 0 0 20px rgba(0, 255, 65, 0.3);
+    }
+    to {
+        box-shadow: 0 0 50px rgba(0, 255, 65, 0.7);
+    }
+}
+
+h1 {
+    font-size: 2.2em;
+    margin-bottom: 10px;
+    text-shadow: 0 0 15px #00ff41;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.8;
+    }
+}
+
+input {
+    width: 100%;
+    padding: 18px;
+    margin: 15px 0;
+    border: 2px solid rgba(0, 255, 65, 0.3);
+    border-radius: 12px;
+    background: rgba(0, 255, 65, 0.08);
+    color: #00ff41;
+    font-family: inherit;
+    font-size: 16px;
+    transition: all 0.4s ease;
+}
+
+input:focus {
+    outline: none;
+    border-color: #00ff41;
+    box-shadow: 0 0 20px rgba(0, 255, 65, 0.6);
+    transform: scale(1.02);
+}
+
+button {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(45deg, #00ff41, #00cc33);
+    border: none;
+    border-radius: 12px;
+    color: #000;
+    font-weight: bold;
+    font-family: inherit;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(0, 255, 65, 0.5);
+}
+
+.alert {
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.alert-success {
+    background: rgba(0, 255, 0, 0.2);
+    border: 2px solid #00ff00;
+    color: #00ff00;
+}
+
+.alert-danger {
+    background: rgba(255, 0, 0, 0.2);
+    border: 2px solid #ff4444;
+    color: #ff4444;
+}
+
+a {
+    color: #00ff41;
+    text-decoration: none;
+}
+
+@media (max-width: 768px) {
+    .login-form {
+        padding: 30px 20px;
+        margin: 20px;
+    }
+    h1 {
+        font-size: 1.8em;
+    }
+}

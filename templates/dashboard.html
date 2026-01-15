@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Secure Dashboard{% endblock %}
+{% block content %}
+<div class="login-form" style="max-width: 700px;">
+    <h1>✅ Access Granted</h1>
+    <p style="opacity: 0.9; margin-bottom: 30px;">Three-Level Authentication Complete</p>
+    
+    <div style="background: rgba(0,255,65,0.15); padding: 30px; border-radius: 15px; border: 2px solid rgba(0,255,65,0.4); margin-bottom: 30px;">
+        <h3 style="margin-bottom: 20px; text-align: center;">🔒 Security Status</h3>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; text-align: left;">
+            <div>✓ Level 1: Password</div><div style="color: #00ff41;">VERIFIED</div>
+            <div>✓ Level 2: TOTP OTP</div><div style="color: #00ff41;">VERIFIED</div>
+            <div>✓ Level 3: Security Qn</div><div style="color: #00ff41;">VERIFIED</div>
+        </div>
+    </div>
+    
+    <div style="display: flex; gap: 15px;">
+        <a href="{{ url_for('logout') }}" class="logout-btn">🚪 Logout</a>
+        <button onclick="showSecureContent()" class="secure-btn">🔐 Secure Actions</button>
+    </div>
+</div>
+
+<script>
+function showSecureContent() {
+    alert('🔒 Protected Area!\n\nAdd your cybersecurity features here:\n• Network Scanner\n• Password Analyzer\n• File Encryption\n• Vulnerability Checks');
+}
+.logout-btn, .secure-btn {
+    flex: 1;
+    text-align: center;
+    padding: 20px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+.logout-btn {
+    background: linear-gradient(45deg, #ff0040, #cc0033);
+    color: white;
+}
+.secure-btn {
+    background: rgba(0,255,65,0.2);
+    color: #00ff41;
+    border: 2px solid #00ff41;
+}
+.logout-btn:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(255,0,64,0.5); }
+.secure-btn:hover { background: rgba(0,255,65,0.4); }
+</script>
+{% endblock %}

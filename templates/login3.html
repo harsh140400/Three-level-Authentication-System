@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Level 3 - Security{% endblock %}
+{% block content %}
+<div class="login-form">
+    <h1>Level 3/3 🔑</h1>
+    <p style="opacity: 0.8; margin-bottom: 30px;">
+        Final Verification<br><small>{{ question }}</small>
+    </p>
+    
+    <form method="POST">
+        <input type="text" name="sec_answer" placeholder="Your Answer" required>
+        <button type="submit">→ Access Dashboard</button>
+    </form>
+</div>
+{% endblock %}
